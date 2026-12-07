@@ -94,7 +94,6 @@ if [ "$1" = "$FDEVICE" -o "$FOX_BUILD_DEVICE" = "$FDEVICE" ]; then
 
 	# Device specific
 	export FOX_BUILD_TYPE="Unofficial-Beta"
-	export FOX_VERSION=R11.0
 	export OF_MAINTAINER=UdyneOS
 
 	# let's see what are our build VARs
