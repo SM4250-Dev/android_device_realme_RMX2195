@@ -1,5 +1,5 @@
 #
-# Copyright (C) 2021 The Android Open Source Project
+# Copyright (C) 2024 The Android Open Source Project
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -85,7 +85,7 @@ BOARD_MKBOOTIMG_ARGS += --dtb_offset $(BOARD_DTB_OFFSET)
 BOARD_MKBOOTIMG_ARGS += --header_version $(BOARD_BOOT_HEADER_VERSION)
 
 # Assert
-TARGET_OTA_ASSERT_DEVICE := RMX2195
+TARGET_OTA_ASSERT_DEVICE := RMX2195,RECE4244
 
 # Avb
 BOARD_AVB_ENABLE := true
@@ -118,6 +118,10 @@ TARGET_USES_MKE2FS := true
 
 # Workaround for error copying vendor files to recovery ramdisk
 BOARD_VENDORIMAGE_FILE_SYSTEM_TYPE := ext4
+BOARD_PRODUCTIMAGE_FILE_SYSTEM_TYPE := ext4
+BOARD_SYSTEM_EXTIMAGE_FILE_SYSTEM_TYPE := ext4
+TARGET_COPY_OUT_PRODUCT := product
+TARGET_COPY_OUT_SYSTEM_EXT := system_ext
 TARGET_COPY_OUT_VENDOR := vendor
 
 # Recovery
@@ -125,14 +129,17 @@ BOARD_HAS_LARGE_FILESYSTEM := true
 TARGET_RECOVERY_PIXEL_FORMAT := "BGRA_8888"
 
 # Crypto
+PLATFORM_VERSION := 20.1.0
+PLATFORM_VERSION_LAST_STABLE := $(PLATFORM_VERSION)
 PLATFORM_SECURITY_PATCH := 2099-12-31
 VENDOR_SECURITY_PATCH := 2099-12-31
-PLATFORM_VERSION := 20.1.0
 TW_INCLUDE_CRYPTO := true
+TW_INCLUDE_CRYPTO_FBE := true
+BOARD_USES_METADATA_PARTITION := true
 BOARD_USES_QCOM_FBE_DECRYPTION := true
 
 # Add sepolicy for fixing binderfs mounting with android-10 sources
-include $(DEVICE_PATH)/sepolicy/sepolicy.mk
+# include $(DEVICE_PATH)/sepolicy/sepolicy.mk
 
 # Take a few libraries from sources
 TARGET_RECOVERY_DEVICE_MODULES += \
@@ -143,7 +150,8 @@ TARGET_RECOVERY_DEVICE_MODULES += \
     libxml2
 
 TW_RECOVERY_ADDITIONAL_RELINK_BINARY_FILES += \
-    $(TARGET_OUT_EXECUTABLES)/ashmemd
+    $(TARGET_OUT_EXECUTABLES)/ashmemd 
+    
 
 RECOVERY_LIBRARY_SOURCE_FILES += \
     $(TARGET_OUT_SHARED_LIBRARIES)/ashmemd_aidl_interface-cpp.so \
@@ -154,7 +162,6 @@ RECOVERY_LIBRARY_SOURCE_FILES += \
 
 # TWRP specific build flags
 TW_THEME := portrait_hdpi
-TW_EXTRA_LANGUAGES := true
 RECOVERY_SDCARD_ON_DATA := true
 TARGET_RECOVERY_QCOM_RTC_FIX := true
 TW_EXCLUDE_DEFAULT_USB_INIT := true
@@ -167,13 +174,16 @@ TW_OZIP_DECRYPT_KEY := 0000
 
 # Set brightness path and level
 TW_BRIGHTNESS_PATH := "/sys/class/backlight/panel0-backlight/brightness"
-TW_MAX_BRIGHTNESS := 2047
-TW_DEFAULT_BRIGHTNESS := 1200
+TW_MAX_BRIGHTNESS := 255
+TW_DEFAULT_BRIGHTNESS := 116
 
-TW_EXCLUDE_TWRPAPP := true
+TW_EXCLUDE_TWRPAPP := false
 TW_HAS_EDL_MODE := true
 TW_INCLUDE_REPACKTOOLS := true
 TW_INCLUDE_RESETPROP := true
+
+TW_DEFAULT_LANGUAGE := en
+TW_EXTRA_LANGUAGES := false
 
 # Debug-tools
 TWRP_INCLUDE_LOGCAT := true
