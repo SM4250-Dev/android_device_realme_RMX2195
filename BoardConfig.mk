@@ -137,6 +137,7 @@ TW_INCLUDE_CRYPTO := true
 TW_INCLUDE_CRYPTO_FBE := true
 BOARD_USES_METADATA_PARTITION := true
 BOARD_USES_QCOM_FBE_DECRYPTION := true
+TW_PREPARE_DATA_MEDIA_EARLY := true
 
 # Add sepolicy for fixing binderfs mounting with android-10 sources
 # include $(DEVICE_PATH)/sepolicy/sepolicy.mk
