@@ -1,2 +1,2 @@
-add_lunch_combo twrp_RMX2195-eng
-add_lunch_combo twrp_RMX2195-userdebug
+export ALLOW_MISSING_DEPENDENCIES=true
+export LC_ALL=C
